@@ -1,0 +1,1 @@
+﻿SELECT DISTINCT name, price, category FROM Products;

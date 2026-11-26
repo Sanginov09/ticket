@@ -1,0 +1,39 @@
+﻿
+@model List<WebApplication6.Controllers.PurchasedTicket>
+@{
+    ViewData["Title"] = "Мои билеты";
+}
+
+<div class="page-header">
+    <h1>Мои билеты</h1>
+    <p class="muted">Предъявите код билета контролёру при входе в зал</p>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (Model == null || Model.Count == 0)
+{
+        <div class="card">
+            <p>У вас пока нет купленных билетов.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary" style="margin-top: 12px;">Перейти к афише</a>
+        </div>
+}
+else
+{
+        <div class="stack">
+        @foreach (var t in Model)
+        {
+                    <div class="card ticket-item">
+                        <div>
+                            <div class="mono">@t.Code · @t.Category · Оформлен: @t.Date</div>
+                            <h3>@t.EventName</h3>
+                            <div class="muted small">Место: <strong>@t.Seat</strong> · Оплачено: @t.Price.ToString("N0") ₽</div>
+                        </div>
+                        <span class="status-ok">Действителен</span>
+                    </div>
+        }
+        </div>
+}

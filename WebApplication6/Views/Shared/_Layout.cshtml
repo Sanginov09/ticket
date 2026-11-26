@@ -1,0 +1,56 @@
+﻿@using Microsoft.AspNetCore.Http
+@{
+    var userLogin = Context.Session.GetString("UserLogin");
+    var userRole = Context.Session.GetString("UserRole");
+    bool isAdmin = userRole == "Admin" || userRole == "Администратор";
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Билетный сервис</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="topbar-left">
+                <a class="brand" asp-controller="Home" asp-action="Index">БилетКасса</a>
+                <nav class="nav">
+                    <a asp-controller="Home" asp-action="Index">Афиша</a>
+                    <a asp-controller="Products" asp-action="Index">Все билеты</a>
+                    @if (!string.IsNullOrEmpty(userLogin))
+                    {
+                            <a asp-controller="Items" asp-action="MyTickets">Мои билеты</a>
+                    }
+                    @if (isAdmin)
+                    {
+                            <a asp-controller="Admin" asp-action="Index" class="nav-admin">Админ-панель</a>
+                    }
+                    <a asp-controller="Home" asp-action="Privacy">Правила</a>
+                </nav>
+            </div>
+            <div class="topbar-right">
+                @if (!string.IsNullOrEmpty(userLogin))
+                {
+                        <span class="user-pill">@userLogin (@(isAdmin ? "Админ" : "Пользователь"))</span>
+                        <a asp-controller="Account" asp-action="Logout" class="btn btn-outline">Выйти</a>
+                }
+                else
+                {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Войти</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">© 2026 БилетКасса · Сервис бронирования и продажи электронных билетов</div>
+    </footer>
+</body>
+</html>

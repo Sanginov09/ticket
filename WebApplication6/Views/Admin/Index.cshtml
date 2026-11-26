@@ -1,0 +1,100 @@
+﻿@model WebApplication6.Controllers.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<div class="page-header">
+    <h1>Панель администратора</h1>
+    <p class="muted">Управление каталогом билетов (таблица Products) и правами пользователей (таблица Users)</p>
+</div>
+
+@if (TempData["AdminMessage"] != null)
+{
+        <div class="alert alert-success">@TempData["AdminMessage"]</div>
+}
+
+<div class="grid-3 section">
+    <div class="card">
+        <span class="muted small">Позиций в каталоге</span>
+        <div class="stat-val">@Model.Products.Count</div>
+    </div>
+    <div class="card">
+        <span class="muted small">Зарегистрировано пользователей</span>
+        <div class="stat-val">@Model.Users.Count</div>
+    </div>
+    <div class="card">
+        <span class="muted small">Администраторов</span>
+        <div class="stat-val">@Model.Users.Count(u => u.Role == "Admin" || u.Role == "Администратор")</div>
+    </div>
+</div>
+
+<div class="card section">
+    <h3>Добавить новый билет / мероприятие в БД</h3>
+    <form method="post" asp-controller="Admin" asp-action="AddProduct" class="admin-form">
+        <input type="text" name="name" placeholder="Название мероприятия" required />
+        <input type="text" name="category" placeholder="Категория (Концерт, Кино, Театр)" required />
+        <input type="number" name="price" placeholder="Цена (₽)" min="1" required />
+        <button type="submit" class="btn btn-primary">Добавить в БД</button>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Название</th>
+                <th>Категория</th>
+                <th>Цена</th>
+                <th class="right">Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Products)
+            {
+                    <tr>
+                        <td class="mono">#@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>@item.Category</td>
+                        <td>@item.Price.ToString("N0") ₽</td>
+                        <td class="right">
+                            <form method="post" asp-controller="Admin" asp-action="DeleteProduct" style="display:inline;">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-danger">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h3>Управление пользователями и ролями</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Логин</th>
+                <th>Текущая роль</th>
+                <th class="right">Изменить роль</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model.Users)
+            {
+                bool isAdm = u.Role == "Admin" || u.Role == "Администратор";
+                    <tr>
+                        <td><strong>@u.Login</strong></td>
+                        <td>@u.Role</td>
+                        <td class="right">
+                            <form method="post" asp-controller="Admin" asp-action="ChangeRole" style="display:inline;">
+                                <input type="hidden" name="login" value="@u.Login" />
+                                <input type="hidden" name="newRole" value="@(isAdm ? "User" : "Admin")" />
+                                <button type="submit" class="btn btn-outline">
+                                @(isAdm ? "Сделать пользователем" : "Назначить админом")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,50 @@
+﻿<!-- Views/Items/Details.cshtml -->
+@model WebApplication6.Models.Ticket
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="page-header">
+    <a asp-controller="Home" asp-action="Index" class="back-link">← Вернуться к списку</a>
+    <h1>@Model.Name</h1>
+    <span class="tag">@Model.Category</span>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h3>Информация о мероприятии</h3>
+        <p class="muted" style="margin: 10px 0 18px;">@Model.Description</p>
+        <table class="table">
+            <tr><td class="muted">Дата и время</td><td><strong>@Model.DateTimeInfo</strong></td></tr>
+            <tr><td class="muted">Место проведения</td><td><strong>@Model.Venue</strong></td></tr>
+            <tr><td class="muted">Стоимость билета</td><td><strong>@Model.Price.ToString("N0") ₽</strong></td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Оформление электронного билета</h3>
+        <form method="post" asp-controller="Items" asp-action="Buy">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="name" value="@Model.Name" />
+            <input type="hidden" name="category" value="@Model.Category" />
+            <input type="hidden" name="price" value="@Model.Price" />
+
+            <div class="field">
+                <label>Выбор сектора / места</label>
+                <select name="seat">
+                    <option value="Партер · Ряд 4, Место 12">Партер · Ряд 4, Место 12</option>
+                    <option value="Партер · Ряд 7, Место 8">Партер · Ряд 7, Место 8</option>
+                    <option value="Балкон · Ряд 1, Место 5">Балкон · Ряд 1, Место 5</option>
+                    <option value="Входной билет (танцпол)">Входной билет (без привязки к месту)</option>
+                </select>
+            </div>
+
+            <div class="price-summary">
+                <span>Итого к оплате:</span>
+                <strong>@Model.Price.ToString("N0") ₽</strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">Оформить билет</button>
+        </form>
+    </div>
+</div>

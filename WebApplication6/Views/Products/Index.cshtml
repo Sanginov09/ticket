@@ -1,0 +1,26 @@
+﻿@model IEnumerable<WebApplication6.Models.Products>
+@{
+    ViewData["Title"] = "Афиша и билеты";
+    var items = Model ?? ProductsRepository.products;
+}
+
+<div class="page-header">
+    <h1>Доступные билеты и мероприятия</h1>
+    <p class="muted">Выберите событие для просмотра деталей и оформления электронного билета</p>
+</div>
+
+<div class="grid-3">
+    @foreach (var item in items)
+    {
+            <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; min-height:175px;">
+                <div>
+                    <span class="tag">@(item.Category ?? "Мероприятие")</span>
+                    <h3 style="margin-top:10px; font-size:17px;">@item.Name</h3>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:12px; border-top:1px solid #f4f4f5;">
+                    <strong style="font-size:18px;">@item.Price.ToString("N0") ₽</strong>
+                    <a asp-controller="Items" asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary">Выбрать билет</a>
+                </div>
+            </div>
+    }
+</div>
